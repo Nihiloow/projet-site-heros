@@ -1,0 +1,135 @@
+<h2><?php echo $page_title; ?></h2>
+
+<?php if ($page == 'page1') { ?>
+
+<div>
+    <p>Un donjon sombre, éclairé par la lueur verdâtre d'un frigo ouvert. Des bruits de pas résonnent. Tu es là, en pyjama, une fourchette à la main.</p>
+</div>
+
+<?php } ?>
+
+<div>
+    <p><?php echo $story_text; ?></p>
+</div>
+
+<hr>
+
+<div>
+
+    <?php if ($page == 'page1') { ?>
+        <form method="GET" action="page2.php">
+            <input type="hidden" name="choix" value="combat">
+            <button type="submit">Affronter le Gardien des Yaourts Périmés</button>
+        </form>
+
+        <form method="GET" action="page2.php">
+            <input type="hidden" name="choix" value="negociation">
+            <button type="submit">Négocier avec le Fantôme du Fromage Oublié</button>
+        </form>
+
+        <form method="GET" action="page2.php">
+            <input type="hidden" name="choix" value="fuite">
+            <button type="submit">Tenter une fuite héroïque vers le placard à biscuits</button>
+        </form>
+
+    <?php } else if ($page == 'page2') { ?>
+        <?php if ($choix == 'combat') { ?>
+            <form method="GET" action="page3.php">
+                <input type="hidden" name="action" value="fourchette">
+                <button type="submit">Frapper avec la fourchette</button>
+            </form>
+
+            <form method="GET" action="page3.php">
+                <input type="hidden" name="action" value="duel">
+                <button type="submit">Lui proposer un duel de date de péremption</button>
+            </form>
+
+        <?php } else if ($choix == 'negociation') { ?>
+            <form method="GET" action="page3.php">
+                <input type="hidden" name="action" value="manger">
+                <button type="submit">Lui promettre de le manger</button>
+            </form>
+
+            <form method="GET" action="page3.php">
+                <input type="hidden" name="action" value="pain">
+                <button type="submit">Lui offrir un morceau de pain</button>
+            </form>
+
+        <?php } else { ?>
+            <form method="GET" action="page3.php">
+                <input type="hidden" name="action" value="sauter">
+                <button type="submit">Sauter par-dessus les miettes</button>
+            </form>
+
+            <form method="GET" action="page3.php">
+                <input type="hidden" name="action" value="manger_miettes">
+                <button type="submit">Manger les miettes pour les désamorcer</button>
+            </form>
+        <?php } ?>
+
+    <?php } else if ($page == 'page3') { ?>
+        <?php if ($action == 'duel' || $action == 'pain') { ?>
+            <form method="GET" action="page4.php">
+                <input type="hidden" name="defi" value="affronter">
+                <button type="submit">Affronter le Dragon des Surgelés</button>
+            </form>
+
+            <form method="GET" action="page4.php">
+                <input type="hidden" name="defi" value="partenariat">
+                <button type="submit">Lui proposer un partenariat</button>
+            </form>
+
+        <?php } else { ?>
+            <form method="GET" action="page4.php">
+                <input type="hidden" name="defi" value="enigme">
+                <button type="submit">Lancer un défi au dragon</button>
+            </form>
+
+            <form method="GET" action="page4.php">
+                <input type="hidden" name="defi" value="fuite">
+                <button type="submit">Reculer prudemment</button>
+            </form>
+        <?php } ?>
+
+    <?php } else if ($page == 'page4') { ?>
+        <?php if ($defi == 'affronter') { ?>
+            <form method="GET" action="page5.php">
+                <input type="hidden" name="fin" value="victoire">
+                <button type="submit">Répondre "Les légumes surgelés"</button>
+            </form>
+
+            <form method="GET" action="page5.php">
+                <input type="hidden" name="fin" value="echec">
+                <button type="submit">Répondre "La soupe en sachet"</button>
+            </form>
+
+        <?php } else if ($defi == 'partenariat') { ?>
+            <form method="GET" action="page5.php">
+                <input type="hidden" name="fin" value="victoire">
+                <button type="submit">Proposer des nuggets</button>
+            </form>
+
+            <form method="GET" action="page5.php">
+                <input type="hidden" name="fin" value="special">
+                <button type="submit">Proposer une pizza surgelée</button>
+            </form>
+
+        <?php } else { ?>
+            <form method="GET" action="page5.php">
+                <input type="hidden" name="fin" value="victoire">
+                <button type="submit">Répondre "Le micro-onde"</button>
+            </form>
+
+            <form method="GET" action="page5.php">
+                <input type="hidden" name="fin" value="echec">
+                <button type="submit">Répondre "Le frigo"</button>
+            </form>
+        <?php } ?>
+
+    <?php } else if ($page == 'page5') { ?>
+        <form method="GET" action="page1.php">
+            <button type="submit">Recommencer l'aventure</button>
+        </form>
+    <?php } ?>
+    
+</div>
